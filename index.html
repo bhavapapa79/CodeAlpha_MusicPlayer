@@ -1,43 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Music Player</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Music Player</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
 </head>
 <body>
 
-    <div class="player-container">
-        <div class="song-details">
-            <img src="cover1.jpg" alt="Song Cover" id="cover">
-            <h2 id="title">Song Title</h2>
-            <h3 id="artist">Artist Name</h3>
-        </div>
+  <div class="bg-blur"></div>
 
-        <audio id="audio" src="song1.mp3"></audio>
-
-        <div class="progress-container">
-            <input type="range" id="progress" value="0" min="0" max="100">
-            <div class="duration-container">
-                <span id="current-time">0:00</span>
-                <span id="duration">0:00</span>
-            </div>
-        </div>
-
-        <div class="controls">
-            <button id="prev" class="btn"><i class="fas fa-backward"></i></button>
-            <button id="play" class="btn play-btn"><i class="fas fa-play"></i></button>
-            <button id="next" class="btn"><i class="fas fa-forward"></i></button>
-        </div>
-
-        <div class="volume-container">
-            <i class="fas fa-volume-up"></i>
-            <input type="range" id="volume" min="0" max="1" step="0.1" value="1">
-        </div>
+  <div class="player-card">
+    <div class="album-art-wrap">
+      <img id="cover" src="" alt="Album Cover" class="album-art"/>
+      <div class="vinyl-ring"></div>
     </div>
 
-    <script src="script.js"></script>
+    <div class="song-info">
+      <p class="song-title" id="title">Song Title</p>
+      <p class="song-artist" id="artist">Artist Name</p>
+    </div>
+
+    <div class="progress-section">
+      <span id="current-time">0:00</span>
+      <input type="range" id="progress" value="0" min="0" max="100" />
+      <span id="duration">0:00</span>
+    </div>
+
+    <div class="controls">
+      <button id="prev"><i class="fas fa-backward-step"></i></button>
+      <button id="play" class="play-btn"><i class="fas fa-play"></i></button>
+      <button id="next"><i class="fas fa-forward-step"></i></button>
+    </div>
+
+    <div class="volume-section">
+      <i class="fas fa-volume-low"></i>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8"/>
+      <i class="fas fa-volume-high"></i>
+    </div>
+
+    <div class="playlist">
+      <p class="playlist-label">Playlist</p>
+      <ul id="playlist-items"></ul>
+    </div>
+  </div>
+
+  <audio id="audio"></audio>
+  <script src="script.js"></script>
 </body>
 </html>
